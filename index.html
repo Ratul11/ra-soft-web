@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="bn"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>RA Soft</title>
+<link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="RA Soft"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#033e4f">
+</head>
+<body style="margin:0;background:#033e4f;color:#fff;font-family:sans-serif">
+<div id="l" style="text-align:center;margin-top:42vh;font-size:18px">RA Soft লোড হচ্ছে…</div>
+<script>
+(function () {
+// RA Soft web version (iPhone / any browser). Screens come from the RA Soft server, so updates are automatic.
+var RA_URL = 'https://script.google.com/macros/s/AKfycbzfOhRjg7uwgfo28xN-_UJ7EoAnGc1ORrr5SGUnPrFnGzPRM2wdSM3EQmu3Xx-jDh5y/exec';
+var HEAD = '<link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="RA Soft"><meta name="theme-color" content="#033e4f">';
+function show(h) { localStorage.ra_api = RA_URL; document.open(); document.write(h.replace('<head>', '<head>' + HEAD)); document.close(); }
+function fail() { document.getElementById('l').innerHTML = 'ইন্টারনেট সংযোগ নেই<br><br><button onclick="location.reload()" style="padding:12px 24px;font-size:16px">আবার চেষ্টা</button>'; }
+var cached = null; try { cached = localStorage.ra_ui_cache || null; } catch (e) {}
+fetch(RA_URL + '?ui=1&t=' + Date.now()).then(function (r) { return r.text(); }).then(function (t) {
+  if (t.indexOf('<!DOCTYPE') === 0) { if (t !== cached) { try { localStorage.ra_ui_cache = t; } catch (e) {} if (!cached) show(t); } }
+  else if (!cached) fail();
+}).catch(function () { if (!cached) fail(); });
+if (cached) show(cached);
+})();
+</script>
+</body></html>
